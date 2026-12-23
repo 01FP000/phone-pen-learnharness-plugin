@@ -1,6 +1,6 @@
 {
   "name": "learnharness-phone-pen",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "LearnHarness community plugin: draw an answer on your phone instead of the trackpad. Local Wi-Fi only, no account and no API key.",
