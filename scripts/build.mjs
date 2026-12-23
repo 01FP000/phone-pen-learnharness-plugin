@@ -28,10 +28,14 @@ for (const [needle, label] of [[/remotedraw/i, "RemoteDraw"], [/rd_sk_/, "API ke
   if (needle.test(bundles)) throw new Error(`A hosted-service reference ended up in a bundle: ${label}`);
 }
 
+// Text files are copied with LF line endings only, so a build from a Windows
+// CRLF working tree is byte-identical to one from a fresh LF clone: the
+// release ZIP and its SHA-256 are reproducible on every platform.
+const writeLf = (destination, text) => fs.writeFileSync(destination, text.replace(/\r\n/g, "\n"), "utf8");
 for (const file of ["manifest.json", "README.md", "LICENSE", "THIRD-PARTY.md"]) {
-  if (fs.existsSync(path.join(root, file))) fs.copyFileSync(path.join(root, file), path.join(output, file));
+  if (fs.existsSync(path.join(root, file))) writeLf(path.join(output, file), fs.readFileSync(path.join(root, file), "utf8"));
 }
-fs.copyFileSync(path.join(root, "src/styles.css"), path.join(output, "styles.css"));
+writeLf(path.join(output, "styles.css"), fs.readFileSync(path.join(root, "src/styles.css"), "utf8"));
 // License texts live under assets/: the catalog installer copies root files and
 // the assets/ subtree (anything else could be treated as a stray directory).
 fs.mkdirSync(path.join(output, "assets", "licenses"), { recursive: true });
@@ -41,7 +45,7 @@ for (const [pkg, candidates, out] of [
 ]) {
   const source = candidates.map(name => path.join(root, "node_modules", pkg, name)).find(file => fs.existsSync(file));
   if (!source) throw new Error(`Missing license file for bundled dependency: ${pkg}`);
-  fs.copyFileSync(source, path.join(output, "assets", "licenses", out));
+  writeLf(path.join(output, "assets", "licenses", out), fs.readFileSync(source, "utf8"));
 }
 
 // The phone page is a plain string literal in src/phone-page.ts. Extract it
