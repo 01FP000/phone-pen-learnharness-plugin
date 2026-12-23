@@ -1,0 +1,57 @@
+/* Scoped to Phone Pen's own mounts. Colors come from the host theme variables. */
+.phone-pen-panel, .phone-pen-settings {
+  display: flex; flex-direction: column; gap: 14px;
+  color: var(--foreground); font-size: 13px; line-height: 1.5;
+}
+.phone-pen-panel { padding: 14px 16px 20px; min-height: 100%; box-sizing: border-box; overflow-y: auto; }
+.phone-pen-title { margin: 0; font-size: 15px; font-weight: 600; }
+.phone-pen-subtitle { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.phone-pen-note, .phone-pen-foot { margin: 0; color: var(--muted-foreground); }
+.phone-pen-foot { font-size: 12px; }
+.phone-pen-foot:empty, .phone-pen-alert[hidden], .phone-pen-notice[hidden], .phone-pen-tray[hidden],
+.phone-pen-qr[hidden], .phone-pen-warn[hidden], .phone-pen-preview-wrap[hidden] { display: none; }
+.phone-pen-notice { margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+.phone-pen-alert {
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  border: 1px solid var(--lh-error, var(--border)); border-radius: 8px; padding: 10px 12px;
+}
+.phone-pen-alert p { margin: 0; }
+.phone-pen-stage { display: flex; flex-direction: column; gap: 10px; }
+.phone-pen-idle, .phone-pen-ended { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.phone-pen-idle[hidden], .phone-pen-ended[hidden], .phone-pen-code[hidden] { display: none; }
+.phone-pen-code { display: flex; flex-direction: column; gap: 10px; }
+.phone-pen-qr {
+  display: block; width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto;
+  background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; box-sizing: border-box;
+}
+.phone-pen-qr-link {
+  display: block; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--background); color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: 11px;
+  overflow-wrap: anywhere; user-select: all;
+}
+.phone-pen-link-row { display: flex; align-items: stretch; gap: 6px; }
+.phone-pen-link-row .phone-pen-qr-link { flex: 1 1 auto; min-width: 0; }
+.phone-pen-link-row > span { flex: none; display: flex; }
+.phone-pen-warn { color: var(--lh-warning, var(--foreground)); }
+.phone-pen-status { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--muted-foreground); }
+.phone-pen-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted-foreground); flex: none; }
+.phone-pen-status[data-state="connected"] .phone-pen-dot { background: var(--lh-success, #22c55e); }
+.phone-pen-status[data-state="waiting"] .phone-pen-dot, .phone-pen-status[data-state="disconnected"] .phone-pen-dot { background: var(--lh-warning, #f59e0b); }
+.phone-pen-status[data-state="connected"] .phone-pen-status-text { color: var(--foreground); }
+.phone-pen-preview-wrap {
+  display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--background);
+}
+.phone-pen-preview { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 4px; }
+.phone-pen-preview-label { font-size: 11px; color: var(--muted-foreground); }
+.phone-pen-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; list-style: decimal; }
+.phone-pen-steps li { display: list-item; font-size: 12px; color: var(--muted-foreground); }
+.phone-pen-tray { border-top: 1px solid var(--border); padding-top: 12px; }
+.phone-pen-drawings { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.phone-pen-drawing { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+.phone-pen-drawing img { display: block; width: 96px; height: 72px; object-fit: contain; background: #fff; border-radius: 4px; }
+.phone-pen-settings { max-width: 42rem; gap: 18px; }
+.phone-pen-settings-section { display: flex; flex-direction: column; gap: 6px; }
+.phone-pen-settings-steps, .phone-pen-settings-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.phone-pen-settings-steps li { display: list-item; list-style: decimal; }
+.phone-pen-settings-list li { display: list-item; list-style: disc; }

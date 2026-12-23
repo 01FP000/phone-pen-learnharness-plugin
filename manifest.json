@@ -1,0 +1,13 @@
+{
+  "apiVersion": 1,
+  "id": "phone-pen",
+  "name": "Phone Pen",
+  "icon": "smartphone",
+  "version": "0.2.0",
+  "minAppVersion": "0.9.3",
+  "author": "01FP000",
+  "description": "Draw an answer on your phone instead of the trackpad. Scan a QR code, sketch in the phone's browser and attach the drawing to your next submission. Works directly over your local Wi-Fi: no account, no API key and no internet connection.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}
